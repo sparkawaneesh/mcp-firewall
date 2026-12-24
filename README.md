@@ -38,7 +38,7 @@ npm run dev
 npx tsx cli/mcp-guard.ts wrap --server-id local-fs -- npx tsx examples/mock-mcp-server.ts
 ```
 
-## Honest Engineering Limits
+## Engineering Limits
 
 - **Shared-key scope on HMAC chains**: Caveat chains and cross-agent taint envelopes assume a single trust domain holding `PINLOCK_AUTHORITY_KEY` (defaults to an ephemeral per-process CSPRNG key). Cross-organization verification uses asymmetric Ed25519 signatures on Agent Cards.
 - **Day-1 tool vetting**: Pinning detects silent mutations after approval; it cannot catch a server that is already malicious on Day 1.
