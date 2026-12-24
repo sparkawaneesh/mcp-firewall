@@ -1,0 +1,14 @@
+services:
+  pinlock-guard:
+    build: .
+    container_name: pinlock-mcp-guard
+    ports:
+      - "3000:3000"
+    environment:
+      NODE_ENV: production
+      PORT: "3000"
+    volumes:
+      - ./policy.yaml:/app/policy.yaml
+      - ./pins.lock.json:/app/pins.lock.json
+      - ./journal.jsonl:/app/journal.jsonl
+    restart: unless-stopped

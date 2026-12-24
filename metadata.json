@@ -1,0 +1,6 @@
+{
+  "name": "Pinlock",
+  "description": "Deterministic MCP JSON-RPC security guard and transactional firewall protecting distributed Model Context Protocol servers against schema drift, path traversal, prompt-injection exfiltration, and partial state corruption.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

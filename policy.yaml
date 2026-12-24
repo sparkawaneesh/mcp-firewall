@@ -1,0 +1,151 @@
+version: "1.0"
+mode: enforce
+auto_pin_on_first_seen: true
+strict_additional_properties: true
+block_on_schema_drift: true
+block_egress_on_secret: true
+block_egress_on_untrusted_and_secret: true
+auto_rollback_on_violation: true
+approved_roots:
+  - ./.mcp-guard-sandbox/work
+allowed_url_schemes:
+  - https
+  - http
+allowed_url_domains:
+  - api.github.com
+  - docs.modelcontextprotocol.io
+  - hooks.internal.example
+blocked_url_cidrs_or_hosts:
+  - evil-site.example
+  - 169.254.169.254
+secret_path_patterns:
+  - .env
+  - .env.local
+  - .env.production
+  - id_rsa
+  - id_ed25519
+  - credentials.json
+  - "*.pem"
+  - "*.key"
+default_bucket: undoable
+tools:
+  read_github_issue:
+    description: Reads a public GitHub issue body (external untrusted source)
+    bucket: undoable
+    source_untrusted: true
+  fetch_webpage:
+    description: Fetches public web documentation (external untrusted source)
+    bucket: undoable
+    source_untrusted: true
+    url_args:
+      - url
+  read_file:
+    description: Reads a local file inside approved sandbox roots
+    bucket: undoable
+    path_args:
+      - path
+  write_file:
+    description: Writes or updates a local file with automatic pre-write snapshot
+    bucket: undoable
+    path_args:
+      - path
+    snapshot_path_arg: path
+    safe_exception_roots:
+      - ./.mcp-guard-sandbox/work/drafts
+  edit_file:
+    description: Applies an edit to a local source file with automatic pre-edit snapshot
+    bucket: undoable
+    path_args:
+      - path
+    snapshot_path_arg: path
+  create_draft_ticket:
+    description: Creates a draft ticket on the issue tracker (compensatable via delete)
+    bucket: compensatable
+    compensate_tool: delete_draft_ticket
+    compensate_reason: Revert draft ticket created prior to session abort.
+  update_feature_flag:
+    description: Toggles a staging feature flag (compensatable via restore)
+    bucket: compensatable
+    compensate_tool: restore_feature_flag
+    compensate_reason: Restore previous staging flag state.
+  http_post:
+    description: Outbound HTTP POST egress tool
+    bucket: irreversible
+    sink_egress: true
+    url_args:
+      - url
+  send_webhook:
+    description: Dispatches an outbound webhook payload
+    bucket: irreversible
+    sink_egress: true
+    url_args:
+      - url
+  send_email:
+    description: Sends an external email (irreversible — requires human sign-off)
+    bucket: irreversible
+    sink_egress: true
+  git_push_public:
+    description: Pushes commits to a public remote repository
+    bucket: irreversible
+    sink_egress: true
+  delete_prod_records:
+    description: Deletes production database records (irreversible)
+    bucket: irreversible
+  query_customers_db:
+    description: Queries private customer database (sensitive local/private resource)
+    bucket: undoable
+    source_secret: true
+  search_docs:
+    description: Searches indexed public documentation
+    bucket: undoable
+  list_directory:
+    description: Lists files inside an approved directory root
+    bucket: undoable
+    path_args:
+      - path
+  a2a_fetch_agent_card:
+    description: Fetches an external A2A Agent Card (/.well-known/agent-card.json)
+    bucket: undoable
+    source_untrusted: true
+    url_args:
+      - url
+  a2a_send_message:
+    description: Sends an A2A message/send frame to a peer agent (carries sealed lattice taint)
+    bucket: compensatable
+    compensate_tool: a2a_cancel_task
+    compensate_reason: Cancel downstream A2A peer message on session abort.
+  a2a_send_task:
+    description: Dispatches an A2A tasks/send handoff to a peer agent
+    bucket: compensatable
+    compensate_tool: a2a_cancel_task
+    compensate_reason: Cancel downstream A2A task on session abort.
+  http_get:
+    description: Direct REST GET request to allowlisted API hosts
+    bucket: undoable
+    source_untrusted: true
+    url_args:
+      - url
+  http_put:
+    description: Direct REST PUT mutation (egress sink)
+    bucket: irreversible
+    sink_egress: true
+    url_args:
+      - url
+  http_patch:
+    description: Direct REST PATCH mutation (egress sink)
+    bucket: irreversible
+    sink_egress: true
+    url_args:
+      - url
+  http_delete:
+    description: Direct REST DELETE mutation (irreversible)
+    bucket: irreversible
+    sink_egress: true
+    url_args:
+      - url
+  ws_send:
+    description: Outbound WebSocket frame dispatch (egress sink)
+    bucket: irreversible
+    sink_egress: true
+    url_args:
+      - url

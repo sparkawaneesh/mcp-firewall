@@ -1,0 +1,23 @@
+{
+  "mcpServers": {
+    "filesystem-guarded": {
+      "command": "npx",
+      "args": [
+        "tsx",
+        "./cli/mcp-guard.ts",
+        "wrap",
+        "--server-id",
+        "local-fs",
+        "--",
+        "npx",
+        "tsx",
+        "./examples/mock-mcp-server.ts"
+      ],
+      "env": {
+        "MCP_GUARD_POLICY": "./policy.yaml",
+        "MCP_GUARD_LOCKFILE": "./pins.lock.json",
+        "MCP_GUARD_JOURNAL": "./journal.jsonl"
+      }
+    }
+  }
+}

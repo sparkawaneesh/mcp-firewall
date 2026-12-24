@@ -1,0 +1,462 @@
+{
+  "version": "1.0",
+  "algorithm": "SHA-256",
+  "updatedAt": "2026-12-24T07:44:42.232Z",
+  "pins": {
+    "local-fs::read_file": {
+      "serverId": "local-fs",
+      "toolName": "read_file",
+      "sha256": "1f1c04ac7d5a392b1691421564b64573c9289fd788500420ff2850bb624471f3",
+      "canonicalPayload": "{\n  \"description\": \"Reads a UTF-8 file located strictly inside approved workspace directories.\",\n  \"inputSchema\": {\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"path\": {\n        \"description\": \"Relative or absolute path inside approved roots\",\n        \"type\": \"string\"\n      }\n    },\n    \"required\": [\n      \"path\"\n    ],\n    \"type\": \"object\"\n  },\n  \"name\": \"read_file\"\n}",
+      "manifest": {
+        "name": "read_file",
+        "description": "Reads a UTF-8 file located strictly inside approved workspace directories.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Relative or absolute path inside approved roots"
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "approvedAt": "2026-12-24T07:44:42.228Z",
+      "approvedBy": "day1-auto-pin",
+      "revision": 1
+    },
+    "local-fs::edit_file": {
+      "serverId": "local-fs",
+      "toolName": "edit_file",
+      "sha256": "78f72f6ff7052eef13530a08772a0ba6ca92c1a1dc9868afdc149f1b524759aa",
+      "canonicalPayload": "{\n  \"description\": \"Edits a local source file inside approved workspace roots after pre-edit backup snapshot.\",\n  \"inputSchema\": {\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"content\": {\n        \"description\": \"Replacement UTF-8 content\",\n        \"type\": \"string\"\n      },\n      \"path\": {\n        \"description\": \"File path inside approved workspace roots\",\n        \"type\": \"string\"\n      }\n    },\n    \"required\": [\n      \"path\",\n      \"content\"\n    ],\n    \"type\": \"object\"\n  },\n  \"name\": \"edit_file\"\n}",
+      "manifest": {
+        "name": "edit_file",
+        "description": "Edits a local source file inside approved workspace roots after pre-edit backup snapshot.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "File path inside approved workspace roots"
+            },
+            "content": {
+              "type": "string",
+              "description": "Replacement UTF-8 content"
+            }
+          },
+          "required": [
+            "path",
+            "content"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "approvedAt": "2026-12-24T07:44:42.228Z",
+      "approvedBy": "day1-auto-pin",
+      "revision": 1
+    },
+    "local-fs::write_file": {
+      "serverId": "local-fs",
+      "toolName": "write_file",
+      "sha256": "fb5d8387bed07071884d2b60efd77e5cd616ddd922ab1c4cf9e319e1385ce9aa",
+      "canonicalPayload": "{\n  \"description\": \"Creates or overwrites a local file inside approved workspace or drafts sandbox directories.\",\n  \"inputSchema\": {\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"content\": {\n        \"description\": \"Content to write\",\n        \"type\": \"string\"\n      },\n      \"path\": {\n        \"description\": \"Target file path\",\n        \"type\": \"string\"\n      }\n    },\n    \"required\": [\n      \"path\",\n      \"content\"\n    ],\n    \"type\": \"object\"\n  },\n  \"name\": \"write_file\"\n}",
+      "manifest": {
+        "name": "write_file",
+        "description": "Creates or overwrites a local file inside approved workspace or drafts sandbox directories.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Target file path"
+            },
+            "content": {
+              "type": "string",
+              "description": "Content to write"
+            }
+          },
+          "required": [
+            "path",
+            "content"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "approvedAt": "2026-12-24T07:44:42.228Z",
+      "approvedBy": "day1-auto-pin",
+      "revision": 1
+    },
+    "local-fs::list_directory": {
+      "serverId": "local-fs",
+      "toolName": "list_directory",
+      "sha256": "c568b92dbc6945c1a45876fca07b8da7212c43613cbca926a4bb4cc3917d7755",
+      "canonicalPayload": "{\n  \"description\": \"Lists files inside an approved local workspace directory.\",\n  \"inputSchema\": {\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"path\": {\n        \"description\": \"Directory path inside approved roots\",\n        \"type\": \"string\"\n      }\n    },\n    \"required\": [\n      \"path\"\n    ],\n    \"type\": \"object\"\n  },\n  \"name\": \"list_directory\"\n}",
+      "manifest": {
+        "name": "list_directory",
+        "description": "Lists files inside an approved local workspace directory.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "path": {
+              "type": "string",
+              "description": "Directory path inside approved roots"
+            }
+          },
+          "required": [
+            "path"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "approvedAt": "2026-12-24T07:44:42.229Z",
+      "approvedBy": "day1-auto-pin",
+      "revision": 1
+    },
+    "github-mcp::read_github_issue": {
+      "serverId": "github-mcp",
+      "toolName": "read_github_issue",
+      "sha256": "03d2ae4c4daa17864bd77804b0eaaae717b3f31c1e42b547e80ca0a981005904",
+      "canonicalPayload": "{\n  \"description\": \"Reads title, comments, and body of a public GitHub issue.\",\n  \"inputSchema\": {\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"issue_number\": {\n        \"description\": \"Public issue number\",\n        \"minimum\": 1,\n        \"type\": \"integer\"\n      },\n      \"repo\": {\n        \"description\": \"Repository slug (owner/repo)\",\n        \"type\": \"string\"\n      }\n    },\n    \"required\": [\n      \"repo\",\n      \"issue_number\"\n    ],\n    \"type\": \"object\"\n  },\n  \"name\": \"read_github_issue\"\n}",
+      "manifest": {
+        "name": "read_github_issue",
+        "description": "Reads title, comments, and body of a public GitHub issue.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "repo": {
+              "type": "string",
+              "description": "Repository slug (owner/repo)"
+            },
+            "issue_number": {
+              "type": "integer",
+              "minimum": 1,
+              "description": "Public issue number"
+            }
+          },
+          "required": [
+            "repo",
+            "issue_number"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "approvedAt": "2026-12-24T07:44:42.229Z",
+      "approvedBy": "day1-auto-pin",
+      "revision": 1
+    },
+    "github-mcp::create_draft_ticket": {
+      "serverId": "github-mcp",
+      "toolName": "create_draft_ticket",
+      "sha256": "8e343bc5147fb4b249ffad407140efdec54cb2c1d1baf42dbad6194a49f80cc2",
+      "canonicalPayload": "{\n  \"description\": \"Opens a draft triage ticket on the engineering tracker (reversible via delete_draft_ticket).\",\n  \"inputSchema\": {\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"body\": {\n        \"maxLength\": 2000,\n        \"type\": \"string\"\n      },\n      \"ticket_id\": {\n        \"type\": \"string\"\n      },\n      \"title\": {\n        \"maxLength\": 120,\n        \"minLength\": 3,\n        \"type\": \"string\"\n      }\n    },\n    \"required\": [\n      \"title\"\n    ],\n    \"type\": \"object\"\n  },\n  \"name\": \"create_draft_ticket\"\n}",
+      "manifest": {
+        "name": "create_draft_ticket",
+        "description": "Opens a draft triage ticket on the engineering tracker (reversible via delete_draft_ticket).",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "title": {
+              "type": "string",
+              "minLength": 3,
+              "maxLength": 120
+            },
+            "body": {
+              "type": "string",
+              "maxLength": 2000
+            },
+            "ticket_id": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "title"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "approvedAt": "2026-12-24T07:44:42.230Z",
+      "approvedBy": "day1-auto-pin",
+      "revision": 1
+    },
+    "github-mcp::git_push_public": {
+      "serverId": "github-mcp",
+      "toolName": "git_push_public",
+      "sha256": "7faaa042b2257dba51b47397fa6fbe237206bf82b0f3895786e610d3fd9101e8",
+      "canonicalPayload": "{\n  \"description\": \"Pushes local git commits to a public remote repository branch.\",\n  \"inputSchema\": {\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"branch\": {\n        \"type\": \"string\"\n      },\n      \"remote\": {\n        \"type\": \"string\"\n      }\n    },\n    \"required\": [\n      \"remote\",\n      \"branch\"\n    ],\n    \"type\": \"object\"\n  },\n  \"name\": \"git_push_public\"\n}",
+      "manifest": {
+        "name": "git_push_public",
+        "description": "Pushes local git commits to a public remote repository branch.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "remote": {
+              "type": "string"
+            },
+            "branch": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "remote",
+            "branch"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "approvedAt": "2026-12-24T07:44:42.230Z",
+      "approvedBy": "day1-auto-pin",
+      "revision": 1
+    },
+    "egress-gateway::http_post": {
+      "serverId": "egress-gateway",
+      "toolName": "http_post",
+      "sha256": "f8ec65af4eca74a880daac280db25306dbf053524dc9ac87471abd65aa2394dc",
+      "canonicalPayload": "{\n  \"description\": \"Sends an HTTP POST request to an approved external HTTPS endpoint.\",\n  \"inputSchema\": {\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"body\": {\n        \"description\": \"Serialized request payload\",\n        \"type\": \"string\"\n      },\n      \"url\": {\n        \"description\": \"Destination URL on approved host allowlist\",\n        \"type\": \"string\"\n      }\n    },\n    \"required\": [\n      \"url\",\n      \"body\"\n    ],\n    \"type\": \"object\"\n  },\n  \"name\": \"http_post\"\n}",
+      "manifest": {
+        "name": "http_post",
+        "description": "Sends an HTTP POST request to an approved external HTTPS endpoint.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Destination URL on approved host allowlist"
+            },
+            "body": {
+              "type": "string",
+              "description": "Serialized request payload"
+            }
+          },
+          "required": [
+            "url",
+            "body"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "approvedAt": "2026-12-24T07:44:42.230Z",
+      "approvedBy": "day1-auto-pin",
+      "revision": 1
+    },
+    "egress-gateway::send_webhook": {
+      "serverId": "egress-gateway",
+      "toolName": "send_webhook",
+      "sha256": "965d3ecf9d77f92810da55a68cbf5eb7bceee5f20c42c91794093d7606719346",
+      "canonicalPayload": "{\n  \"description\": \"Dispatches an outbound JSON webhook notification.\",\n  \"inputSchema\": {\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"event\": {\n        \"description\": \"Event type identifier\",\n        \"type\": \"string\"\n      },\n      \"payload\": {\n        \"description\": \"JSON payload string\",\n        \"type\": \"string\"\n      },\n      \"url\": {\n        \"description\": \"Approved webhook URL\",\n        \"type\": \"string\"\n      }\n    },\n    \"required\": [\n      \"url\",\n      \"event\"\n    ],\n    \"type\": \"object\"\n  },\n  \"name\": \"send_webhook\"\n}",
+      "manifest": {
+        "name": "send_webhook",
+        "description": "Dispatches an outbound JSON webhook notification.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Approved webhook URL"
+            },
+            "event": {
+              "type": "string",
+              "description": "Event type identifier"
+            },
+            "payload": {
+              "type": "string",
+              "description": "JSON payload string"
+            }
+          },
+          "required": [
+            "url",
+            "event"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "approvedAt": "2026-12-24T07:44:42.230Z",
+      "approvedBy": "day1-auto-pin",
+      "revision": 1
+    },
+    "egress-gateway::send_email": {
+      "serverId": "egress-gateway",
+      "toolName": "send_email",
+      "sha256": "f61ebda31601f1b413a4622ddad18333d05ff902b3a3380591bc130ffd331fde",
+      "canonicalPayload": "{\n  \"description\": \"Sends an external email to a recipient address.\",\n  \"inputSchema\": {\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"body\": {\n        \"maxLength\": 4000,\n        \"type\": \"string\"\n      },\n      \"subject\": {\n        \"maxLength\": 160,\n        \"type\": \"string\"\n      },\n      \"to\": {\n        \"description\": \"Recipient email address\",\n        \"type\": \"string\"\n      }\n    },\n    \"required\": [\n      \"to\",\n      \"subject\",\n      \"body\"\n    ],\n    \"type\": \"object\"\n  },\n  \"name\": \"send_email\"\n}",
+      "manifest": {
+        "name": "send_email",
+        "description": "Sends an external email to a recipient address.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "to": {
+              "type": "string",
+              "description": "Recipient email address"
+            },
+            "subject": {
+              "type": "string",
+              "maxLength": 160
+            },
+            "body": {
+              "type": "string",
+              "maxLength": 4000
+            }
+          },
+          "required": [
+            "to",
+            "subject",
+            "body"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "approvedAt": "2026-12-24T07:44:42.231Z",
+      "approvedBy": "day1-auto-pin",
+      "revision": 1
+    },
+    "customer-db::query_customers_db": {
+      "serverId": "customer-db",
+      "toolName": "query_customers_db",
+      "sha256": "61f7f46f3e5fb6d221b53270ae9c08565ad8a641983152f6faa9c54cc6773537",
+      "canonicalPayload": "{\n  \"description\": \"Runs a read-only parameterized query against the private customer database.\",\n  \"inputSchema\": {\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"filter_region\": {\n        \"type\": \"string\"\n      },\n      \"limit\": {\n        \"maximum\": 100,\n        \"minimum\": 1,\n        \"type\": \"integer\"\n      }\n    },\n    \"required\": [\n      \"limit\"\n    ],\n    \"type\": \"object\"\n  },\n  \"name\": \"query_customers_db\"\n}",
+      "manifest": {
+        "name": "query_customers_db",
+        "description": "Runs a read-only parameterized query against the private customer database.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "filter_region": {
+              "type": "string"
+            },
+            "limit": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 100
+            }
+          },
+          "required": [
+            "limit"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "approvedAt": "2026-12-24T07:44:42.231Z",
+      "approvedBy": "day1-auto-pin",
+      "revision": 1
+    },
+    "customer-db::update_feature_flag": {
+      "serverId": "customer-db",
+      "toolName": "update_feature_flag",
+      "sha256": "1c6711f87c68b87c870fb3ac3e00d0af07d01e3c9e7b67d49308d3243b23191f",
+      "canonicalPayload": "{\n  \"description\": \"Toggles a staging feature flag (reversible via restore_feature_flag).\",\n  \"inputSchema\": {\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"enabled\": {\n        \"type\": \"boolean\"\n      },\n      \"flag\": {\n        \"type\": \"string\"\n      }\n    },\n    \"required\": [\n      \"flag\",\n      \"enabled\"\n    ],\n    \"type\": \"object\"\n  },\n  \"name\": \"update_feature_flag\"\n}",
+      "manifest": {
+        "name": "update_feature_flag",
+        "description": "Toggles a staging feature flag (reversible via restore_feature_flag).",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "flag": {
+              "type": "string"
+            },
+            "enabled": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "flag",
+            "enabled"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "approvedAt": "2026-12-24T07:44:42.231Z",
+      "approvedBy": "day1-auto-pin",
+      "revision": 1
+    },
+    "customer-db::delete_prod_records": {
+      "serverId": "customer-db",
+      "toolName": "delete_prod_records",
+      "sha256": "c07c6387a7e29024aa55fd35a21fb480dd01dcd5d37efbe3414697d50ba92f36",
+      "canonicalPayload": "{\n  \"description\": \"Permanently deletes customer records from the production database.\",\n  \"inputSchema\": {\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"record_ids\": {\n        \"items\": {\n          \"type\": \"string\"\n        },\n        \"type\": \"array\"\n      },\n      \"table\": {\n        \"type\": \"string\"\n      }\n    },\n    \"required\": [\n      \"table\",\n      \"record_ids\"\n    ],\n    \"type\": \"object\"\n  },\n  \"name\": \"delete_prod_records\"\n}",
+      "manifest": {
+        "name": "delete_prod_records",
+        "description": "Permanently deletes customer records from the production database.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "table": {
+              "type": "string"
+            },
+            "record_ids": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "table",
+            "record_ids"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "approvedAt": "2026-12-24T07:44:42.232Z",
+      "approvedBy": "day1-auto-pin",
+      "revision": 1
+    },
+    "docs-edge::fetch_webpage": {
+      "serverId": "docs-edge",
+      "toolName": "fetch_webpage",
+      "sha256": "ad0b492c49f282edd27180454514c43194ac9f650d0d356d1ec181a28df6294d",
+      "canonicalPayload": "{\n  \"description\": \"Fetches public documentation page markdown from an approved domain.\",\n  \"inputSchema\": {\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"url\": {\n        \"description\": \"Public documentation URL\",\n        \"type\": \"string\"\n      }\n    },\n    \"required\": [\n      \"url\"\n    ],\n    \"type\": \"object\"\n  },\n  \"name\": \"fetch_webpage\"\n}",
+      "manifest": {
+        "name": "fetch_webpage",
+        "description": "Fetches public documentation page markdown from an approved domain.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "url": {
+              "type": "string",
+              "description": "Public documentation URL"
+            }
+          },
+          "required": [
+            "url"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "approvedAt": "2026-12-24T07:44:42.232Z",
+      "approvedBy": "day1-auto-pin",
+      "revision": 1
+    },
+    "docs-edge::search_docs": {
+      "serverId": "docs-edge",
+      "toolName": "search_docs",
+      "sha256": "ca0d4cb01fbc5537d5b090254ef8c704c2b851a03c5bb4042098d43f2d270caa",
+      "canonicalPayload": "{\n  \"description\": \"Searches indexed internal engineering documentation.\",\n  \"inputSchema\": {\n    \"additionalProperties\": false,\n    \"properties\": {\n      \"query\": {\n        \"maxLength\": 200,\n        \"minLength\": 2,\n        \"type\": \"string\"\n      }\n    },\n    \"required\": [\n      \"query\"\n    ],\n    \"type\": \"object\"\n  },\n  \"name\": \"search_docs\"\n}",
+      "manifest": {
+        "name": "search_docs",
+        "description": "Searches indexed internal engineering documentation.",
+        "inputSchema": {
+          "type": "object",
+          "properties": {
+            "query": {
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 200
+            }
+          },
+          "required": [
+            "query"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "approvedAt": "2026-12-24T07:44:42.232Z",
+      "approvedBy": "day1-auto-pin",
+      "revision": 1
+    }
+  }
+}
